@@ -1,0 +1,87 @@
+[user]
+	name = Mauricio Farah
+	email = mfarah@flexport.com
+[alias]
+	lga = log --all --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	lgs = lg --stat -n 1
+	lgp = lg -p -n 1
+	st = status -sb
+	co = checkout
+	ci = commit
+	br = branch
+	snapshot = !git stash save "snapshot: $(date)" && git stash apply "stash@{0}"
+	pr = pull --rebase
+	fap = fetch --all --prune
+	stash-all = stash save --include-untracked
+	pfl = push --force-with-lease
+	cam = commit --amend --no-edit
+	dh = diff HEAD~1..HEAD
+	rea = rebase --abort
+	rec = rebase --continue
+	ros = rebase origin/staging
+	rom = rebase origin/master
+	romn = rebase origin/main
+[color]
+	branch = auto
+	diff = auto
+	status = auto
+[color "branch"]
+	current = yellow reverse
+	local = yellow
+	remote = green
+[color "diff"]
+	meta = yellow bold
+	frag = magenta bold
+	old = red bold
+	new = green bold
+[color "status"]
+	added = yellow
+	changed = green
+	untracked = cyan
+[core]
+	pager = diff-so-fancy | less -F -X -x1,5
+	excludesFile = /Users/mfarah/.gitignore
+	editor = nvim
+[diff]
+	noprefix = true
+	# colorMoved = default
+	colorMoved = plain
+	algorithm = histogram
+	renames = true
+[log]
+	date = iso
+[pull]
+	rebase = true
+[push]
+	default = current
+	followtags = true
+[rebase]
+	autosquash = true
+	autostash = true
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+	writeCommitGraph = true
+[status]
+	submoduleSummary = true
+	showUntrackedFiles = all
+[color "diff-highlight"]
+	oldNormal = red bold
+	oldHighlight = red bold 52
+	newNormal = green bold
+	newHighlight = green bold 22
+[help]
+	autocorrect = prompt
+[init]
+	defaultBranch = main
+	templateDir = /Users/mfarah/.git-template
+[rerere]
+	enabled = true
+	autoupdate = true
+[branch]
+	sort = -committerdate
+[column]
+	ui = auto
+
